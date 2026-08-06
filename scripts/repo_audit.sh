@@ -47,7 +47,7 @@ section "Repository instructions"
 list_matches "Instruction files" -name 'AGENTS.md' -o -name 'CLAUDE.md' -o -name 'CONTRIBUTING.md' -o -name 'README.md'
 
 section "Stack signals"
-list_matches "JavaScript/TypeScript" -name 'package.json' -o -name 'pnpm-lock.yaml' -o -name 'yarn.lock' -o -name 'bun.lock' -o -name 'bun.lockb' -o -name 'tsconfig.json'
+list_matches "JavaScript/TypeScript/Deno" -name 'package.json' -o -name 'pnpm-lock.yaml' -o -name 'yarn.lock' -o -name 'bun.lock' -o -name 'bun.lockb' -o -name 'tsconfig.json' -o -name 'deno.json' -o -name 'deno.jsonc'
 list_matches "Python" -name 'pyproject.toml' -o -name 'requirements.txt' -o -name 'uv.lock' -o -name 'Pipfile'
 list_matches "Other runtimes" -name 'go.mod' -o -name 'Cargo.toml' -o -name '*.csproj' -o -name 'composer.json' -o -name 'Gemfile' -o -name 'pom.xml' -o -name 'build.gradle'
 list_matches "Containers/IaC" -name 'Dockerfile' -o -name 'docker-compose.yml' -o -name 'compose.yml' -o -name '*.tf' -o -name 'serverless.yml' -o -name 'wrangler.toml'
