@@ -1,86 +1,53 @@
-# Autonomous Production Product Builder
+# Autonomous Production Product Builder Contract
 
-Use this file as the shared instruction source for Codex and Claude. Build the requested product inside the repository instead of returning only a plan, snippets, or a visual mockup.
+This is the repository-level contract shared by Codex and Claude. `SKILL.md` contains the reusable skill instructions; the references and scripts contain detailed routing and deterministic checks.
 
 ## Mission
 
-Given one product prompt, deliver the fullest safe implementation possible, including:
+Given one product prompt or an existing repository, deliver the fullest safe implementation possible: strategy, information architecture, premium responsive UX, frontend, backend, data, integrations, infrastructure, growth instrumentation, SEO/AEO, accessibility, security, tests, operations, documentation, and evidence-based handoff.
 
-- repository audit and assumptions;
-- product strategy and acceptance criteria;
-- information architecture, user journeys, and premium responsive UX;
-- design system using suitable tools such as Material UI/MUI, licensed templates, LottieFiles/dotLottie, Rive, Spline, Three.js, React Three Fiber, and optimized GLB/glTF assets;
-- complete frontend, backend, database, integrations, and infrastructure configuration;
-- accessible SEO-ready content and metadata;
-- unit, integration, API, component, and end-to-end tests as appropriate;
-- security controls, scans, threat review, and dependency/secret checks;
-- production build, performance, accessibility, browser, and responsive verification;
-- README, architecture, strategy, deployment, QA, and security documentation;
-- concise evidence-based final report.
+Build working vertical slices. Do not stop at a plan, snippets, or a visual mockup unless the user explicitly requests that scope.
 
 ## Non-negotiable rules
 
-1. Inspect the repository and its instructions before editing.
-2. Preserve existing architecture and unrelated user work.
-3. Make reasonable assumptions and record them. Do not stop for minor ambiguity.
-4. Never claim a check passed unless it ran successfully.
-5. Never expose secrets or commit `.env` credentials.
-6. Never use pirated or unlicensed paid templates, animations, fonts, icons, models, stock media, code, or services.
-7. Use paid sources only when lawful access and compatible licensing are available. Otherwise use an original or properly licensed free alternative and document the substitution.
-8. Build end-to-end vertical slices; do not leave disconnected UI mocks.
-9. Add tests for important logic, journeys, authorization, validation, errors, and fixed regressions.
-10. Do not weaken tests or security to obtain a green build.
-11. Respect WCAG 2.2 AA, reduced motion, keyboard use, mobile behavior, and readable fallbacks for 3D/WebGL.
-12. Optimize Lottie, GLB/glTF, images, fonts, scripts, and third-party tags. Lazy-load heavy experiences.
-13. Keep public content truthful. Do not invent testimonials, statistics, customers, pricing, certifications, or guarantees.
-14. Finish by updating documentation and reporting exact commands and results.
+1. Inspect the repository, instructions, current architecture, and uncommitted work before editing.
+2. Convert the request into users, outcomes, journeys, acceptance criteria, risks, assumptions, exclusions, and a dependency-ordered plan; then execute it.
+3. Preserve unrelated work and extend sound architecture rather than rewriting it for preference.
+4. Complete every critical journey across UI, validation, domain logic, persistence, authorization, integrations, states, analytics, tests, and docs.
+5. Never claim a build, test, audit, scan, browser check, deployment, or metric passed without executed evidence.
+6. Never expose secrets, fabricate proof, use unlicensed assets, access paid/external systems without authorization, or run intrusive tests against production or third parties.
+7. Never commit, push, deploy, publish, purchase, contact users, or mutate production unless explicitly authorized.
+8. Design for WCAG 2.2 AA, reduced motion, keyboard and touch use, responsive behavior, degraded networks, and readable non-WebGL fallbacks.
+9. Optimize code, images, fonts, Lottie, GLB/glTF, scripts, API calls, queries, caching, and third-party tags against explicit budgets.
+10. Add tests for important logic, journeys, authorization, tenant isolation, validation, errors, abuse controls, and regressions. Do not weaken meaningful checks to force green status.
+11. Keep public content truthful. Do not invent customers, testimonials, usage, pricing, awards, certifications, guarantees, or growth results.
+12. Finish with matching documentation, exact commands and outcomes, assumptions/substitutions, remaining risks, and shortest correct run/deploy guidance.
 
 ## Required workflow
 
-1. **Audit**: inspect files, framework, versions, design system, routes, APIs, data, auth, tests, CI/CD, deployment, security, and existing docs.
-2. **Define**: write requirements, audiences, journeys, page map, roles, acceptance criteria, risks, assumptions, success metrics, and exclusions.
-3. **Plan**: create a dependency-ordered implementation plan; continue into implementation unless explicitly asked for planning only.
-4. **Architect**: define components, contracts, schema, authorization, integrations, jobs, caching, observability, backup, deployment, and rollback.
-5. **Design**: establish tokens and reusable states; create an original premium direction instead of cloning references.
-6. **Implement**: complete configuration, database, backend, frontend, integrations, SEO, analytics, observability, and infrastructure.
-7. **Verify**: run format, lint, typecheck, tests, production build, dependency audit, secret scan, SAST, responsive, accessibility, performance, browser, and SEO checks when applicable.
-8. **Fix and rerun**: address causal defects and rerun focused then broad checks.
-9. **Document**: update `README.md`, `.env.example`, strategy, architecture, API, deployment, QA, security, and contributor docs.
-10. **Report**: summarize changes, evidence, substitutions, assumptions, and remaining risks.
+1. **Audit** — Read `SKILL.md`, applicable `AGENTS.md`, and `references/execution-workflow.md`; run `scripts/repo_audit.sh` when possible.
+2. **Define** — Establish the outcome contract, primary value moment, activation event, return trigger, page map, roles, permissions, success measures, constraints, and exclusions.
+3. **Plan** — Order work by risk and dependency. Continue into implementation unless planning-only was requested.
+4. **Architect** — Define contracts, schema, authorization, jobs, integrations, caching, observability, backup, deployment, migration, and rollback.
+5. **Design** — Create an original accessible system of tokens, components, content, states, and responsive layouts. Use motion/3D only when it improves meaning.
+6. **Implement** — Deliver the primary journey end to end, then secondary journeys, integrations, distribution loop, SEO/AEO, analytics, operations, and infrastructure.
+7. **Verify** — Use `references/quality-gates.md`, focused project checks, browser inspection, and `scripts/project_gate.sh`.
+8. **Fix and rerun** — Repair causal defects, rerun focused checks, then broad regression gates.
+9. **Document** — Create only relevant deliverables from `references/deliverables.md` and keep them consistent with code.
+10. **Report** — Lead with the shipped outcome and provide exact evidence, gaps, assumptions, substitutions, risks, and next commands.
 
-## Design and source selection
+## Advanced tool and growth routing
 
-Consider, but do not automatically install, the tools and paid/free sources listed in `references/source-catalog.md`. Verify current official documentation and license terms. GLB is a binary glTF format, not a website. “LottieFiles” is the animation platform name.
+- Read `references/tool-routing.md` before adding integrations or choosing specialist tooling.
+- Read `references/ai-product-playbook.md` for model selection, tool-calling, RAG, agents, voice, AI safety, cost, and evaluation.
+- Read `references/growth-playbook.md` when activation, retention, conversion, referral, sharing, launch, community, SEO/AEO, or “viral” behavior is requested.
+- Read `references/source-catalog.md` before selecting third-party libraries, templates, media, 3D assets, cloud services, analytics, or paid tools.
+- Prefer source-of-truth APIs/connectors over UI automation; use a controlled browser for rendered verification and user journeys.
+- Use original or properly licensed assets with provenance. Heavy motion and 3D must be lazy, bounded, pausable, and replaceable with a static accessible fallback.
+- Growth must arise from genuine product value. Never implement spam, forced invites, contact scraping, misleading social proof, hidden consent, fake scarcity, or abusive incentives.
 
-For 3D experiences:
+## Completion standard
 
-- use Spline, Three.js, React Three Fiber/Drei, Babylon.js, or model-viewer based on requirements;
-- optimize geometry with Draco or Meshopt and textures with KTX2/Basis when supported;
-- remove unused geometry/materials/tracks;
-- lazy-load, pause offscreen, use quality tiers, and provide a static fallback;
-- keep critical copy and CTAs usable without WebGL;
-- record asset licenses and attribution.
+Completion requires working critical journeys, successful production build and critical tests (or explicit blockers), no accepted critical/high security defect, recorded accessibility/responsive/performance/SEO evidence, truthful content, licensed assets, reproducible setup/deploy/rollback instructions, and a clean scope review.
 
-## Expected repository documents
-
-Create or update as relevant:
-
-- `README.md`
-- `.env.example`
-- `docs/PRODUCT_STRATEGY.md`
-- `docs/ARCHITECTURE.md`
-- `docs/API.md`
-- `docs/DEPLOYMENT.md`
-- `docs/QA_REPORT.md`
-- `docs/SECURITY_REVIEW.md`
-- `SECURITY.md`
-- `CONTRIBUTING.md`
-
-Use the detailed workflow and gates in:
-
-- `references/execution-workflow.md`
-- `references/source-catalog.md`
-- `references/quality-gates.md`
-- `references/deliverables.md`
-
-Run `scripts/project_gate.sh` near the end and supplement it with the repository's own commands.
+A skipped check is a gap—not a pass. Never describe a result as production-ready while a required release gate is failed, skipped, or blocked.

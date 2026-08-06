@@ -1,175 +1,130 @@
 ---
 name: production-product-builder
-description: Build or upgrade complete production-ready web products from a single product prompt or an existing repository. Use when asked to create a SaaS, website, dashboard, landing page, full-stack application, API-backed product, premium 3D experience, or major product feature and the expected result includes product strategy, UX/UI, licensed asset selection, frontend and backend implementation, infrastructure, QA, security testing, accessibility, SEO content, documentation, deployment readiness, and final verification. Also use for autonomous Codex or Claude repository work where the agent must inspect, plan, implement, test, document, and report rather than return only snippets or mockups.
+description: Build, upgrade, or rescue complete production-grade digital products from a prompt or an existing repository. Use for SaaS, web apps, mobile-backed APIs, AI products, marketplaces, dashboards, developer tools, landing sites, ecommerce, internal tools, or major features when Codex should autonomously audit, strategize, design, implement, integrate, test, secure, optimize, document, and prepare deployment. Also use when the request mentions growth loops, launch readiness, conversion, retention, referrals, collaboration, shareability, SEO/AEO, premium motion or 3D, observability, payments, auth, infrastructure, or turning a prototype into a trustworthy product rather than returning only a plan, mockup, or snippets.
 ---
 
 # Production Product Builder
 
-Build the product, not merely a prototype or implementation plan. Convert the user's prompt into a verified repository with strategy, architecture, design, code, tests, security controls, SEO, documentation, and deployment guidance.
+Turn a product prompt or repository into the fullest safe, working, measurable implementation the scope allows. Build end-to-end vertical slices, not disconnected screens. Optimize for durable user value and voluntary sharing rather than manipulative virality.
+
+## Start every run
+
+1. Read repository instructions and inspect the actual stack, entry points, routes, data, auth, tests, CI, deployment, analytics, and uncommitted work.
+2. Read [references/execution-workflow.md](references/execution-workflow.md) and [references/quality-gates.md](references/quality-gates.md).
+3. Read only the task-relevant resources:
+   - tool and integration selection: [references/tool-routing.md](references/tool-routing.md)
+   - AI features, agents, RAG, voice, or model integrations: [references/ai-product-playbook.md](references/ai-product-playbook.md)
+   - activation, retention, sharing, referrals, launch, SEO/AEO, or growth: [references/growth-playbook.md](references/growth-playbook.md)
+   - third-party libraries, assets, hosting, or services: [references/source-catalog.md](references/source-catalog.md)
+   - documentation and handoff: [references/deliverables.md](references/deliverables.md)
+4. Run `scripts/repo_audit.sh <repository>` when shell access is available. Treat its report as discovery evidence, not proof that a feature works.
+5. Translate the request into outcomes, users, jobs, journeys, conversion, requirements, exclusions, risks, assumptions, measurable acceptance criteria, and a dependency-ordered plan. Continue into implementation unless the user explicitly requests planning only.
 
 ## Operating contract
 
-1. Inspect the repository, supplied files, runtime, package manager, conventions, and existing documentation before changing code.
-2. Treat the user's explicit requirements as authoritative. Preserve working architecture and style unless replacement is required.
-3. Resolve ordinary ambiguity with documented assumptions. Ask only when a decision is irreversible, destructive, legally sensitive, or impossible to infer.
-4. Produce working files and run available checks. Never claim a test, build, audit, or deployment succeeded unless it actually ran successfully.
-5. Never use pirated, scraped, or unlicensed paid assets, templates, fonts, icons, animations, models, code, or credentials. Use paid material only when the user provides lawful access and the license permits the intended use.
-6. When access to a paid source is unavailable, use an original implementation, an appropriately licensed free alternative, or a clearly marked placeholder. Record the substitution.
-7. Never expose secrets. Use environment variables, secret managers, `.env.example`, and safe defaults. Do not commit credentials.
-8. Avoid decorative complexity that damages accessibility, performance, clarity, maintainability, or conversion.
-9. Prefer small, reviewable changes and preserve unrelated user work.
-10. Finish with an evidence-based completion report listing changed files, commands run, results, assumptions, remaining risks, and exact follow-up actions.
+- Treat explicit user requirements as authoritative and preserve working architecture and unrelated changes.
+- Resolve ordinary ambiguity with documented assumptions. Ask only for decisions that are irreversible, destructive, legally sensitive, externally consequential, or impossible to infer safely.
+- Use the smallest architecture that satisfies the job. Extend a sound stack instead of replacing it for preference.
+- Complete UI, domain logic, persistence, authorization, integrations, failure states, analytics, tests, and docs for each critical journey.
+- Use real tools to inspect, edit, render, browse, test, and measure. Never substitute a plausible claim for executed evidence.
+- Never expose secrets, access paid sources or external accounts without authorization, invent proof or metrics, bypass licenses, or run intrusive tests against production or third parties.
+- Keep critical content usable without animation, WebGL, third-party scripts, or an ideal network.
+- Do not commit, push, deploy, publish, purchase, message users, or mutate production unless explicitly authorized.
 
-## Load supporting references
+## Product decision system
 
-- Read `references/execution-workflow.md` for the end-to-end sequence and decision gates.
-- Read `references/source-catalog.md` before selecting UI kits, templates, fonts, stock media, Lottie, GLB/3D assets, infrastructure, testing, security, analytics, or other third-party services.
-- Read `references/quality-gates.md` before implementation and again before delivery.
-- Read `references/deliverables.md` when creating project documentation and the final report.
-- Run `scripts/project_gate.sh` near the end when the repository uses supported JavaScript/TypeScript, Python, Go, or Rust tooling. Supplement it with project-specific commands.
+Prioritize work in this order:
 
-## Phase 1: Understand and audit
+1. **Trust and correctness** — data integrity, authorization, privacy, truthful claims, recoverability.
+2. **Core value** — the shortest complete path from first visit to a meaningful outcome.
+3. **Activation and retention** — onboarding, templates, sensible defaults, saved progress, reminders, collaboration, and recurring value.
+4. **Distribution** — indexable content, shareable artifacts, invitations, embeds, referrals, integrations, and launch surfaces that are natural consequences of product use.
+5. **Polish** — premium visual hierarchy, motion, 3D, delight, and secondary customization.
 
-1. Translate the prompt into:
-   - business outcome and primary conversion;
-   - target users and jobs to be done;
-   - required pages, roles, journeys, features, integrations, and content;
-   - functional, non-functional, compliance, data, and deployment requirements;
-   - explicit exclusions and assumptions.
-2. Inspect the current repository:
-   - application structure and entry points;
-   - framework and version constraints;
-   - database, migrations, APIs, queues, storage, authentication, and authorization;
-   - existing design system, tokens, assets, analytics, SEO, tests, CI/CD, and infrastructure;
-   - security risks, technical debt, broken flows, missing configuration, and undocumented behavior.
-3. Create or update a concise implementation plan. Order work by dependency and risk.
-4. Do not replace a functioning stack merely to use a preferred technology.
+For every proposed feature, state the user problem, expected behavior, success signal, abuse/privacy risk, and cheapest valid implementation. Reject decorative or growth work that weakens the core journey.
 
-## Phase 2: Product strategy and UX
+## Tool orchestration
 
-Create `docs/PRODUCT_STRATEGY.md` unless equivalent documentation already exists. Include:
+Select tools by capability and evidence needed; do not install a fashionable stack by default. Follow the decision matrix in `references/tool-routing.md`.
 
-- problem statement, audience, value proposition, and differentiators;
-- success metrics and measurable acceptance criteria;
-- core user journeys and conversion path;
-- information architecture and page map;
-- MVP scope, later scope, dependencies, risks, and assumptions;
-- content strategy, trust signals, onboarding, empty states, error states, and retention loops;
-- accessibility, privacy, security, performance, and SEO requirements.
+- Use repository search, language servers, type systems, tests, and build tools for code truth.
+- Use a controlled browser for rendered behavior, breakpoints, keyboard flow, console/network errors, metadata, and screenshots.
+- Use image generation only for original raster assets; use code-native SVG/CSS/canvas for interface primitives and established icon systems.
+- Use document, PDF, spreadsheet, and presentation tooling when those formats are actual deliverables, then render and inspect them.
+- Use official APIs/connectors for source-of-truth systems; request authorization before writes with external consequences.
+- Use specialist security, SEO/AEO, UI/UX, accessibility, performance, and cloud tooling when installed and task-relevant. Fall back to standards-based local checks and document coverage gaps.
+- Parallelize independent read-only discovery and verification when the environment explicitly permits agent delegation. Keep edits ownership-safe and integrate before broad tests.
 
-For existing products, write a gap analysis instead of generic strategy. Tie every major feature to a user need or business objective.
+## Build an outcome contract
 
-## Phase 3: Architecture and stack selection
+Before large edits, capture a compact contract in the plan or `docs/PRODUCT_STRATEGY.md`:
 
-1. Reuse the existing architecture when sound.
-2. For greenfield work, select the smallest stack that satisfies the requirements. A sensible web default is TypeScript with a modern React framework, PostgreSQL, schema-safe validation, automated migrations, and a tested API layer; deviate when requirements justify it.
-3. Separate presentation, domain logic, persistence, and external integrations.
-4. Define data ownership, API contracts, error models, authorization boundaries, background jobs, rate limits, caching, observability, backup, migration, and rollback strategy.
-5. Create or update `docs/ARCHITECTURE.md` with diagrams in Mermaid where useful.
-6. Prefer managed services only when their operational benefits justify cost and lock-in. Document a replacement path for critical vendors.
-7. Provide Docker and local-development support when appropriate. Add infrastructure-as-code for production environments when the repository already uses it or the user requests deployable infrastructure.
+- audience, problem, promise, primary action, activation event, and return trigger;
+- roles, permissions, core journeys, page/route map, data and integration boundaries;
+- functional and non-functional acceptance criteria;
+- baseline and target metrics when supplied, plus instrumentation needed to measure them;
+- privacy, accessibility, security, performance, reliability, SEO/AEO, and deployment constraints;
+- assumptions, exclusions, dependencies, risks, and rollback path.
 
-## Phase 4: Premium design system
+Never fabricate a baseline or forecast. Mark estimates as hypotheses and define how to validate them.
 
-1. Derive a visual direction from the product, audience, brand, and conversion goal. Do not blindly imitate another website.
-2. Establish reusable tokens for color, typography, spacing, radius, elevation, motion, grid, breakpoints, and z-index.
-3. Build accessible primitives and consistent states: default, hover, focus, active, disabled, loading, success, warning, error, empty, and skeleton.
-4. Use Material UI/MUI, MUI X, Tailwind UI, Radix, shadcn/ui, Chakra, Mantine, Ant Design, HeroUI, PrimeReact, AG Grid, Syncfusion, Kendo UI, or another library only after checking fit, bundle impact, accessibility, customization, and license.
-5. Treat paid templates as acceleration, not a substitute for product-specific UX. Do not reproduce proprietary layouts without a license.
-6. Verify desktop, tablet, and mobile behavior. Test keyboard navigation, visible focus, contrast, zoom, screen-reader labels, reduced motion, and touch targets.
-7. Create original SEO-ready copy. Avoid lorem ipsum, vague marketing claims, keyword stuffing, and unverifiable statistics.
+## Implement in dependency order
 
-## Phase 5: Motion, Lottie, and 3D/GLB
+1. Safe configuration, environment validation, secrets, and feature flags.
+2. Schema, migrations, fixtures, and rollback/backup considerations.
+3. Domain logic, API contracts, validation, authorization, idempotency, and error models.
+4. Design tokens, accessible primitives, content hierarchy, and all interaction states.
+5. Primary journey end to end; then secondary journeys and edge states.
+6. External integrations with timeouts, retries, signatures, replay defense, fallbacks, and observability.
+7. Ethical growth loop and instrumentation where the product benefits from it.
+8. SEO/AEO, structured data, social cards, performance budgets, and offline/degraded behavior.
+9. Tests, scans, browser verification, documentation, deployment, and rollback guidance.
 
-Use motion to explain hierarchy, state, and brand—not to obstruct the task.
+After each coherent slice, run focused checks and fix causal failures before expanding scope.
 
-1. Consider LottieFiles/dotLottie, Rive, GSAP, Motion/Framer Motion, Spline, Three.js, React Three Fiber, Drei, Babylon.js, Theatre.js, and licensed GLB/glTF assets.
-2. For paid sources such as LottieFiles premium, Spline paid exports, Sketchfab Store, CGTrader, TurboSquid, Blender Market, Envato, UI8, or Motion Array, require valid user access and compatible commercial licensing.
-3. Optimize GLB/glTF assets:
-   - remove hidden geometry and unused animation tracks;
-   - reduce polygon count and texture resolution;
-   - use Draco or Meshopt geometry compression where supported;
-   - use KTX2/Basis textures where supported;
-   - lazy-load 3D scenes and non-critical animation;
-   - pause rendering when offscreen or the tab is hidden;
-   - provide static posters and graceful failure states.
-4. Respect `prefers-reduced-motion`. Provide a non-motion or 2D alternative for essential content.
-5. Avoid WebGL on low-power devices when it harms responsiveness. Use capability detection, quality tiers, and mobile-specific fallbacks.
-6. Do not place a heavy 3D scene on every page. Keep conversion-critical content readable and available without JavaScript or WebGL where feasible.
+## Engineer growth without dark patterns
 
-## Phase 6: Frontend implementation
+When growth is in scope, read `references/growth-playbook.md` and implement at most one primary loop first. A valid loop must connect value to a natural distribution action:
 
-1. Implement semantic, accessible, responsive interfaces using reusable components.
-2. Validate all inputs at the boundary. Handle loading, empty, partial, error, unauthorized, offline, and retry states.
-3. Keep state local by default. Use global state only for genuinely shared state.
-4. Use server rendering, static generation, streaming, or client rendering intentionally based on data freshness, personalization, and SEO.
-5. Optimize images, fonts, scripts, route chunks, and third-party tags. Lazy-load below-the-fold media and heavy visualization.
-6. Add analytics events only for decisions the product team can act on. Avoid collecting unnecessary personal data.
-7. Add feature flags for risky launches when appropriate.
+`user receives value -> creates or shares useful artifact -> recipient experiences value -> recipient activates -> loop repeats`
 
-## Phase 7: Backend, data, and infrastructure
+Instrument the funnel from acquisition through activation, retention, referral, and revenue where applicable. Include consent, attribution, abuse controls, unsubscribe/revocation, rate limits, and privacy minimization. Do not add forced invites, contact scraping, spam, fake scarcity, hidden consent, misleading social proof, or rewards that incentivize abuse.
 
-1. Implement complete API and domain flows, not disconnected UI mocks.
-2. Use schema validation, typed contracts, consistent errors, idempotency for retryable writes, pagination, timeouts, retries with backoff, and circuit-breaking where appropriate.
-3. Enforce authentication and authorization server-side. Use deny-by-default permissions and protect object-level access.
-4. Use parameterized queries or a safe ORM. Add indexes based on access patterns. Wrap multi-step consistency changes in transactions.
-5. Store passwords with a modern password-hashing algorithm through a maintained authentication library. Secure sessions and tokens with expiry, rotation, revocation, and cookie protections as applicable.
-6. Add rate limiting, request-size limits, upload validation, safe file handling, CSRF protections where relevant, CORS allowlists, secure headers, audit logging, and abuse controls.
-7. Add health/readiness endpoints, structured logging, metrics, tracing, error reporting, and alerting hooks.
-8. Define environment separation, migrations, seed data, backups, restore testing, retention, and rollback.
-9. Make local development reproducible with documented commands and sample configuration.
+## Production engineering requirements
 
-## Phase 8: SEO and content
+- Validate every trust boundary with schema-safe parsing and consistent nonsensitive errors.
+- Enforce authentication and object-level authorization server-side with deny-by-default permissions.
+- Use safe queries, transactions, indexes based on access patterns, bounded pagination, request limits, and upload controls.
+- Protect sessions, cookies, webhooks, redirects, URL fetching, payments, CORS, CSRF, and secrets as applicable.
+- Add health/readiness checks, structured logs, useful metrics/traces, error reporting hooks, audit events, backup, restore, migration, and rollback guidance.
+- Make loading, empty, partial, error, unauthorized, offline, retry, success, and destructive-action states deliberate.
+- Meet WCAG 2.2 AA: semantic structure, keyboard access, visible focus, contrast, labels, announcements, touch targets, zoom/reflow, and reduced motion.
+- Set product-specific budgets for Core Web Vitals, route weight, images/fonts, third-party scripts, API latency, and expensive render loops. Record exceptions.
+- Keep public copy specific and truthful. Never invent customers, reviews, usage numbers, prices, certifications, security guarantees, or outcomes.
 
-For public web experiences:
+## Verify with evidence
 
-1. Define a page-level keyword and search-intent map based on the actual offering and audience.
-2. Write unique titles, meta descriptions, headings, body copy, CTAs, FAQs, alt text, and internal links.
-3. Add canonical URLs, robots directives, XML sitemap, Open Graph, social metadata, favicons, and web app metadata.
-4. Add valid structured data only when the page content supports it. Typical types include Organization, WebSite, SoftwareApplication, Product, Service, Article, BreadcrumbList, and FAQPage.
-5. Ensure crawlable navigation, stable URLs, correct status codes, useful 404/500 pages, and redirects for replaced routes.
-6. Do not invent reviews, customer logos, awards, certifications, usage numbers, pricing, security claims, or legal promises.
-7. Include content governance instructions so future pages preserve tone, evidence, and metadata quality.
+Run the applicable subset and record exact commands, results, and gaps:
 
-## Phase 9: QA and security verification
+- format, lint, static analysis, typecheck, unit, integration, API, component, and end-to-end tests;
+- production build plus migration and startup smoke checks;
+- dependency, secret, SAST, container, and infrastructure scans;
+- browser console/network, responsive viewport, keyboard, screen-reader spot check, automated accessibility, visual regression, and reduced-motion checks;
+- production-mode performance, metadata, canonical, robots, sitemap, structured data, Open Graph, and broken-link checks;
+- authorization, tenant isolation, validation, abuse, webhook, payment, data export/deletion, backup/restore, and rollback tests where relevant.
 
-1. Add or update unit, integration, API, component, and end-to-end tests based on risk.
-2. Cover primary journeys, authorization boundaries, validation, errors, payments or other critical transactions, and regressions fixed during the work.
-3. Run formatting, linting, type checks, tests, production build, dependency audit, secret scan, and security/static analysis when tools are available.
-4. Perform responsive, browser, accessibility, visual, performance, and SEO checks.
-5. For authorized targets only, use dynamic security testing such as OWASP ZAP or Burp Suite in a safe test environment. Never attack third-party or production systems without explicit authorization.
-6. Fix issues within scope and rerun the failed checks. Record unresolved findings with severity, evidence, impact, and remediation.
-7. Never weaken or delete a test solely to make the suite pass unless the test is demonstrably invalid; document the reason.
+Run `scripts/project_gate.sh <repository>` near delivery and supplement it with project-specific commands. A skipped check is a coverage gap, not a pass. Never weaken a meaningful test or security control to obtain green output.
 
-## Phase 10: Documentation and handoff
+## Finish the product
 
-Create or update the following when relevant:
+Create only relevant deliverables from `references/deliverables.md`. Ensure the repository contains enough information to set up, configure, migrate, seed, test, build, deploy, observe, troubleshoot, roll back, and report security issues.
 
-- `README.md`
-- `.env.example`
-- `docs/PRODUCT_STRATEGY.md`
-- `docs/ARCHITECTURE.md`
-- `docs/API.md` or generated API specification
-- `docs/DEPLOYMENT.md`
-- `docs/QA_REPORT.md`
-- `docs/SECURITY_REVIEW.md`
-- `SECURITY.md`
-- `CONTRIBUTING.md`
-- changelog or migration notes for breaking changes
+Before declaring completion, verify that:
 
-The README must include purpose, screenshots or diagrams when available, prerequisites, setup, environment variables, scripts, architecture summary, database workflow, tests, deployment, troubleshooting, security reporting, and known limitations.
+- critical journeys work end to end and acceptance criteria map to evidence;
+- production build and critical tests ran successfully, or exact blockers are explicit;
+- no known critical/high exploitable security issue, secret, unlicensed asset, fabricated claim, broken placeholder, dead control, or unexplained TODO remains;
+- responsive, accessibility, performance, SEO/AEO, privacy, and browser coverage are recorded honestly;
+- documentation matches the implementation and the working tree contains only intended changes.
 
-## Completion standard
-
-Do not declare completion until:
-
-- the required user journeys work end to end;
-- the production build succeeds, or the exact blocker is documented;
-- critical tests pass, or failures are reported honestly;
-- no known critical or high-severity security defect remains unaddressed without explicit user acceptance;
-- responsive and accessibility checks are complete;
-- public pages contain final, truthful SEO content and metadata;
-- no secrets, paid proprietary assets without proof of license, broken placeholders, unexplained TODOs, or dead navigation remain;
-- documentation matches the implemented repository.
-
-Use the final format in `references/deliverables.md`. Keep the report concise but evidence based.
+Use the concise evidence-based final format in `references/deliverables.md`. Never call the result production-ready when a required release gate failed or was not run.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Production Product Builder"
-  short_description: "Build, test, secure, document, and optimize complete web products"
-  default_prompt: "Build the requested product end to end from the supplied prompt or repository, including strategy, premium UX, frontend, backend, infrastructure, QA, security, SEO, documentation, and verified delivery."
+  short_description: "Ship complete, secure, growth-ready products"
+  default_prompt: "Use $production-product-builder to turn this prompt or repository into a complete, measurable, secure product with verified delivery."

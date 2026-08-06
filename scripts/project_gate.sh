@@ -42,7 +42,7 @@ run_js_gate() {
     runner=(pnpm)
   elif [ -f yarn.lock ] && command -v yarn >/dev/null 2>&1; then
     runner=(yarn)
-  elif [ -f bun.lockb ] && command -v bun >/dev/null 2>&1; then
+  elif { [ -f bun.lock ] || [ -f bun.lockb ]; } && command -v bun >/dev/null 2>&1; then
     runner=(bun run)
   elif command -v npm >/dev/null 2>&1; then
     runner=(npm run)
@@ -94,6 +94,53 @@ run_python_gate() {
   fi
 }
 
+run_php_gate() {
+  if ! command -v composer >/dev/null 2>&1; then
+    skip_gate "PHP gates: Composer is unavailable"
+    return
+  fi
+
+  run_gate "Composer manifest validation" composer validate --no-check-publish
+  run_gate "Composer dependency audit" composer audit
+
+  if composer run-script --list 2>/dev/null | grep -q '^  lint '; then
+    run_gate "PHP lint script" composer run lint
+  else
+    skip_gate "Composer script 'lint' is not defined"
+  fi
+
+  if composer run-script --list 2>/dev/null | grep -q '^  test '; then
+    run_gate "PHP test script" composer run test
+  else
+    skip_gate "Composer script 'test' is not defined"
+  fi
+}
+
+run_ruby_gate() {
+  if ! command -v bundle >/dev/null 2>&1; then
+    skip_gate "Ruby gates: Bundler is unavailable"
+    return
+  fi
+
+  if bundle exec ruby -e 'exit(Gem.loaded_specs.key?("rubocop") ? 0 : 1)' >/dev/null 2>&1; then
+    run_gate "Ruby RuboCop" bundle exec rubocop
+  else
+    skip_gate "Ruby RuboCop is not installed"
+  fi
+
+  if [ -f Rakefile ]; then
+    run_gate "Ruby Rake tests" bundle exec rake test
+  else
+    skip_gate "Ruby Rakefile is not present"
+  fi
+
+  if bundle exec ruby -e 'exit(Gem.loaded_specs.key?("bundler-audit") ? 0 : 1)' >/dev/null 2>&1; then
+    run_gate "Ruby dependency audit" bundle exec bundle-audit check --update
+  else
+    skip_gate "Ruby bundler-audit is not installed"
+  fi
+}
+
 if [ -f package.json ]; then
   run_js_gate
 else
@@ -104,6 +151,16 @@ if [ -f pyproject.toml ] || [ -f requirements.txt ] || [ -f setup.py ]; then
   run_python_gate
 else
   skip_gate "Python project not detected"
+fi
+
+if [ -f deno.json ] || [ -f deno.jsonc ]; then
+  if command -v deno >/dev/null 2>&1; then
+    run_gate "Deno format" deno fmt --check
+    run_gate "Deno lint" deno lint
+    run_gate "Deno test" deno test
+  else
+    skip_gate "Deno toolchain unavailable"
+  fi
 fi
 
 if [ -f go.mod ]; then
@@ -123,6 +180,77 @@ if [ -f Cargo.toml ]; then
   else
     skip_gate "Rust toolchain unavailable"
   fi
+fi
+
+if [ -f composer.json ]; then
+  run_php_gate
+fi
+
+if [ -f Gemfile ]; then
+  run_ruby_gate
+fi
+
+if find . -maxdepth 2 -name '*.csproj' -print -quit | grep -q .; then
+  if command -v dotnet >/dev/null 2>&1; then
+    run_gate ".NET restore" dotnet restore
+    run_gate ".NET build" dotnet build --no-restore
+    run_gate ".NET test" dotnet test --no-build
+  else
+    skip_gate ".NET SDK unavailable"
+  fi
+fi
+
+if [ -f pom.xml ]; then
+  if command -v mvn >/dev/null 2>&1; then
+    run_gate "Maven verify" mvn --batch-mode verify
+  else
+    skip_gate "Maven unavailable"
+  fi
+elif [ -f gradlew ]; then
+  run_gate "Gradle check" ./gradlew check
+elif [ -f build.gradle ] || [ -f build.gradle.kts ]; then
+  if command -v gradle >/dev/null 2>&1; then
+    run_gate "Gradle check" gradle check
+  else
+    skip_gate "Gradle unavailable and wrapper not found"
+  fi
+fi
+
+if find . -maxdepth 3 -name '*.tf' -print -quit | grep -q .; then
+  if command -v terraform >/dev/null 2>&1; then
+    run_gate "Terraform format" terraform fmt -check -recursive
+    if find . -maxdepth 1 -name '*.tf' -print -quit | grep -q .; then
+      run_gate "Terraform validate" terraform validate
+    else
+      skip_gate "Terraform validate: no root module detected"
+    fi
+  else
+    skip_gate "Terraform unavailable"
+  fi
+fi
+
+if find . -maxdepth 3 -type f \( -name 'Dockerfile' -o -name 'Dockerfile.*' \) -print -quit | grep -q .; then
+  if command -v hadolint >/dev/null 2>&1; then
+    while IFS= read -r dockerfile; do
+      run_gate "Hadolint $dockerfile" hadolint "$dockerfile"
+    done < <(find . -maxdepth 3 -type f \( -name 'Dockerfile' -o -name 'Dockerfile.*' \) | sort)
+  else
+    skip_gate "Dockerfile lint: hadolint is not installed"
+  fi
+fi
+
+if command -v shellcheck >/dev/null 2>&1; then
+  shell_files=()
+  while IFS= read -r shell_file; do
+    shell_files+=("$shell_file")
+  done < <(find . -maxdepth 3 -type f -name '*.sh' -not -path './node_modules/*' -not -path './vendor/*' | sort)
+  if [ "${#shell_files[@]}" -gt 0 ]; then
+    run_gate "ShellCheck" shellcheck "${shell_files[@]}"
+  else
+    skip_gate "ShellCheck: no shell scripts detected"
+  fi
+else
+  skip_gate "ShellCheck is not installed"
 fi
 
 if command -v gitleaks >/dev/null 2>&1; then
