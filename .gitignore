@@ -1,0 +1,53 @@
+# --- Secrets & credentials ---
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*.gpg
+credentials.json
+credentials*.json
+service-account*.json
+*-credentials.json
+secrets.*
+secret.*
+*.secret
+.npmrc
+.pypirc
+.netrc
+.aws/
+.gcloud/
+.azure/
+*.tfvars
+*.tfstate
+*.tfstate.*
+
+# --- Local AI/editor settings (may hold tokens) ---
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Logs, deps, build output ---
+*.log
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+coverage/
